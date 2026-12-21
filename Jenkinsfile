@@ -1,12 +1,11 @@
 
-
 pipeline {
     agent any
 
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-        DOCKER = "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe"
+        DOCKER = "C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"
     }
 
     stages {
@@ -43,11 +42,9 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available in the local registry."
-        }
-
-        failure {
-            echo "Pipeline failed. Check Console Output for errors."
+            echo "Pipeline succeeded! Docker image built and pushed successfully."
         }
     }
 }
+
+
