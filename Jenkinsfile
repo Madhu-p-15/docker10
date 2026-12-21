@@ -32,13 +32,13 @@ stage('3. Build & Tag Docker Image') {
 }
 
 
-        stage('4. Push Image to Registry') {
-            steps {
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-               
-            }
-        }
+       
+stage('4. Push Image to Registry') {
+    steps {
+        bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5000/abh-app:3'
     }
+}
+
 
     post {
         success {
