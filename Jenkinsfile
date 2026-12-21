@@ -1,4 +1,5 @@
 
+
 pipeline {
     agent any
 
@@ -9,6 +10,7 @@ pipeline {
     }
 
     stages {
+
         stage('1. Checkout Code') {
             steps {
                 checkout scm
@@ -21,19 +23,25 @@ pipeline {
             }
         }
 
-        stage('3. Build & Tag Docker Image') {
+        stage('3. Verify Docker') {
+            steps {
+                bat "\"${DOCKER}\" --version"
+            }
+        }
+
+        stage('4. Build & Tag Docker Image') {
             steps {
                 bat "\"${DOCKER}\" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
             }
         }
 
-        stage('4. Push Image to Registry') {
+        stage('5. Push Image to Registry') {
             steps {
                 bat "\"${DOCKER}\" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
             }
         }
 
-        stage('5. Verify Docker Image') {
+        stage('6. Verify Docker Image') {
             steps {
                 bat "\"${DOCKER}\" images"
             }
@@ -42,9 +50,12 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline succeeded! Docker image built and pushed successfully."
+            echo "SUCCESS: Docker image built and pushed to local registry!"
+            echo "Image: ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+        }
+
+        failure {
+            echo "FAILED: Check Jenkins Console Output."
         }
     }
 }
-
-
